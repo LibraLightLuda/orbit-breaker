@@ -20,9 +20,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
+          name: ${{ format('github-pages-{0}-{1}', github.run_id, github.run_attempt) }}
           path: web
           retention-days: 1
       - uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ format('github-pages-{0}-{1}', github.run_id, github.run_attempt) }}
         id: deploy
